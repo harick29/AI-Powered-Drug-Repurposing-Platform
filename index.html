@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Drug Repurposing - Mol*</title>
+
+    <link rel="stylesheet" href="molstar.css">
+
+    <script src="molstar.js"></script>
+
+    <style>
+        html, body {
+            margin: 0;
+            width: 100%;
+            height: 100%;
+        }
+
+        #viewer {
+            width: 100%;
+            height: 100%;
+        }
+    </style>
+</head>
+
+<body>
+
+<div id="viewer"></div>
+
+<script>
+    molstar.Viewer.create('viewer', {
+        layoutIsExpanded: false,
+        layoutShowControls: true,
+        layoutShowRemoteState: false,
+        layoutShowSequence: true,
+        layoutShowLog: false,
+        layoutShowLeftPanel: true,
+        viewportShowExpand: true,
+        viewportShowSelectionMode: true,
+        viewportShowAnimation: false,
+        pdbProvider: 'rcsb',
+        emdbProvider: 'rcsb'
+    }).then(viewer => {
+        viewer.loadPdb('4HHB');
+    });
+</script>
+
+</body>
+</html>
